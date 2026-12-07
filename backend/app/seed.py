@@ -3,7 +3,7 @@ with a controlled requirement tree, and grade facts covering every scenario
 the task asks to be demonstrable."""
 from __future__ import annotations
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from .database import Base, engine
@@ -17,10 +17,12 @@ from .models import (
     Substitution,
     User,
 )
+from .seed_transcript import seed_transcript_data
 
 
 def init_db() -> None:
     Base.metadata.create_all(engine)
+    _ensure_columns()
     from .database import SessionLocal
     db = SessionLocal()
     try:
@@ -30,6 +32,15 @@ def init_db() -> None:
         db.commit()
     finally:
         db.close()
+
+
+def _ensure_columns() -> None:
+    """Lightweight additive migrations for databases created by the baseline
+    deliverable (create_all never alters existing tables)."""
+    with engine.begin() as conn:
+        cols = {row[1] for row in conn.execute(text("PRAGMA table_info(courses)"))}
+        if "owner_id" not in cols:
+            conn.execute(text("ALTER TABLE courses ADD COLUMN owner_id INTEGER"))
 
 
 def _add_grade(db, student_id, code, status, half, attempt, term, day, note=None):
@@ -166,3 +177,7 @@ def _seed(db: Session) -> None:
             reason="重修有效通过的实践课经批准计入基础课叶子",
         ),
     ])
+
+    # Feature-2 transcript / GPA / correction domain (accounts, attempts,
+    # policy samples, scenario data and initial immutable transcripts).
+    seed_transcript_data(db)

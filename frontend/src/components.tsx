@@ -26,6 +26,24 @@ export function statusBadge(status: string) {
     open: 'red',
     resolved: 'green',
     answered: 'green',
+    // transcript domain
+    released: 'green',
+    current: 'green',
+    pending_correction: 'amber',
+    submitted: 'gray',
+    fact_provided: 'blue',
+    disputed: 'red',
+    supplementing: 'amber',
+    evidence_insufficient: 'amber',
+    moved_out: 'gray',
+    registered: 'amber',
+    replaced: 'gray',
+    sent: 'blue',
+    acknowledged: 'green',
+    prompted: 'amber',
+    student_split_confirmed: 'green',
+    student_keep_waiting: 'amber',
+    graded: 'green',
   }
   const label: Record<string, string> = {
     passed: '通过',
@@ -38,17 +56,38 @@ export function statusBadge(status: string) {
     superseded: '已替代',
     formalized: '正式用途',
     active: '有效',
-    withdrawn: '已撤回',
-    approved: '已批准',
-    revoked: '已撤回',
+    withdrawn: '已退课',
+    approved: '已核准',
+    revoked: '已撤销',
     draft: '草案（未确认）',
-    confirmed: '已正式确认',
+    confirmed: '已确认',
     issued_basis_void: '依据失效·待更正',
-    open: '待处理',
+    open: '办理中',
     resolved: '已处理',
     answered: '已答复',
+    released: '已发布生效',
+    current: '当前有效单',
+    pending_correction: '旧单·已知问题待更正',
+    submitted: '已提交·待材料',
+    fact_provided: '负责人已给事实材料',
+    disputed: '学生保争议',
+    supplementing: '学生补证中',
+    evidence_insufficient: '证据不足',
+    moved_out: '已移另案',
+    registered: '已登记·待确认',
+    replaced: '已被替换（留痕）',
+    sent: '通知已发送',
+    acknowledged: '对方已确认',
+    prompted: '已提示第4日分流',
+    student_split_confirmed: '学生确认分流发布',
+    student_keep_waiting: '学生选择保未完成',
+    graded: '有分数',
   }
   return <Badge kind={map[status] ?? 'gray'}>{label[status] ?? status}</Badge>
+}
+
+export function policyLabel(code: string) {
+  return code === 'latest_valid' ? '最近有效成绩' : '最高有效成绩'
 }
 
 export function stageBadge(stage: string) {

@@ -1,0 +1,192 @@
+[
+  {
+    "file": "00-policy-polhigh-3.00.html",
+    "doc_no": "TR-DEMO-0002",
+    "verify_code": "VT-B692118B15",
+    "student": "高策（最高政策样例）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "3.00",
+    "earned": 3
+  },
+  {
+    "file": "00-policy-polrecent-2.00.html",
+    "doc_no": "TR-DEMO-0003",
+    "verify_code": "VT-A9F427EFB8",
+    "student": "林近（最近政策样例）",
+    "policy": "latest_valid",
+    "status": "current",
+    "gpa": "2.00",
+    "earned": 3
+  },
+  {
+    "file": "00-policy-wanbu-3.00.html",
+    "doc_no": "TR-DEMO-0004",
+    "verify_code": "VT-CCD0F9A581",
+    "student": "晚补录同学",
+    "policy": "latest_valid",
+    "status": "current",
+    "gpa": "3.00",
+    "earned": 3
+  },
+  {
+    "file": "01-sampleab-D0-baseline-1.40.html",
+    "doc_no": "TR-DEMO-0001",
+    "verify_code": "VT-4BABAF42D8",
+    "student": "沈样（A/B标准样例）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.40",
+    "earned": 5
+  },
+  {
+    "file": "02-sampleab-D1-bundled-1.80-earned3.html",
+    "doc_no": "TR-DEMO-0012",
+    "verify_code": "VT-EA38D3252E",
+    "student": "沈样（A/B标准样例）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.80",
+    "earned": 3
+  },
+  {
+    "file": "03-tuike-D0-withdrawal-zero-1.80.html",
+    "doc_no": "TR-DEMO-0005",
+    "verify_code": "VT-6E7D63CD99",
+    "student": "退课案例同学",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.80",
+    "earned": 3
+  },
+  {
+    "file": "03-tuike-D1-withdrawal-fixed-3.00.html",
+    "doc_no": "TR-DEMO-0013",
+    "verify_code": "VT-CD01E8E7B8",
+    "student": "退课案例同学",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "3.00",
+    "earned": 3
+  },
+  {
+    "file": "04-hucuo-D0-swapped-3.20.html",
+    "doc_no": "TR-DEMO-0006",
+    "verify_code": "VT-13C45B7A4C",
+    "student": "胡互错（两课归错）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "3.20",
+    "earned": 5
+  },
+  {
+    "file": "04-hucuo-D1-swap-fixed-2.80.html",
+    "doc_no": "TR-DEMO-0014",
+    "verify_code": "VT-E0CAE6FBA4",
+    "student": "胡互错（两课归错）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "2.80",
+    "earned": 5
+  },
+  {
+    "file": "05-sunbing-D0-before-61.html",
+    "doc_no": "TR-DEMO-0009",
+    "verify_code": "VT-71A6586625",
+    "student": "孙丙（同次改分）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.00",
+    "earned": 3
+  },
+  {
+    "file": "05-sunbing-D1-corrected-72-2.00.html",
+    "doc_no": "TR-DEMO-0015",
+    "verify_code": "VT-445505D20E",
+    "student": "孙丙（同次改分）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "2.00",
+    "earned": 3
+  },
+  {
+    "file": "05-liding-D0-before-64.html",
+    "doc_no": "TR-DEMO-0010",
+    "verify_code": "VT-30B6D2E51D",
+    "student": "李丁（同次改分）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.00",
+    "earned": 3
+  },
+  {
+    "file": "05-liding-D1-corrected-75-2.00.html",
+    "doc_no": "TR-DEMO-0016",
+    "verify_code": "VT-03EAF189CF",
+    "student": "李丁（同次改分）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "2.00",
+    "earned": 3
+  },
+  {
+    "file": "05b-zhaojia-D1-82-3.00.html",
+    "doc_no": "TR-DEMO-0017",
+    "verify_code": "VT-C9E3A08C58",
+    "student": "赵甲（成绩被挪）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "3.00",
+    "earned": 3
+  },
+  {
+    "file": "05b-qianyi-D1-57-0.00.html",
+    "doc_no": "TR-DEMO-0018",
+    "verify_code": "VT-8B1B4AD283",
+    "student": "钱乙（成绩被挪）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "0.00",
+    "earned": 0
+  },
+  {
+    "file": "06-chexiao-v1-before-revoke-2.14.html",
+    "doc_no": "TR-DEMO-0019",
+    "verify_code": "VT-42CFB89327",
+    "student": "车撤证（撤成绩+待证）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "2.14",
+    "earned": 7
+  },
+  {
+    "file": "07-chexiao-v2-A-reverted-1.40AB-RVC-pending.html",
+    "doc_no": "TR-DEMO-0020",
+    "verify_code": "VT-13EA5248B1",
+    "student": "车撤证（撤成绩+待证）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.29",
+    "earned": 7
+  },
+  {
+    "file": "08-budai-D0-1.60.html",
+    "doc_no": "TR-DEMO-0011",
+    "verify_code": "VT-89DB1149AA",
+    "student": "巫待证（第4日分流）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "1.60",
+    "earned": 5
+  },
+  {
+    "file": "08-budai-D1-approved-scope-2.00-with-BD101-pending.html",
+    "doc_no": "TR-DEMO-0021",
+    "verify_code": "VT-CAB4ED8DFE",
+    "student": "巫待证（第4日分流）",
+    "policy": "highest_valid",
+    "status": "current",
+    "gpa": "2.00",
+    "earned": 5
+  }
+]

@@ -251,3 +251,131 @@ class AuditLogOut(BaseModel):
     action: str
     detail: str
     model_config = {"from_attributes": True}
+
+
+# =========================================================================== #
+# Transcript / attempts / correction cases (feature-2)
+# =========================================================================== #
+class AttemptIn(BaseModel):
+    student_id: int
+    course_code: str
+    course_name: str | None = None
+    credits: int = Field(ge=1, le=20)
+    term: str
+    term_order: int = Field(ge=0)
+    attempt_no: int = Field(ge=1, default=1)
+    score: int | None = Field(default=None, ge=0, le=100)
+    attendance_state: str = "graded"  # graded/withdrawn/in_progress/unknown
+    recorded_day: int = 0
+    exam_session: str | None = None
+    note: str | None = None
+
+
+class CaseItemIn(BaseModel):
+    student_id: int | None = None
+    course_code: str
+    target_attempt_id: int | None = None
+    issue_type: str = "score_correction"
+    claim: str = ""
+    requested_value: dict | None = None
+    group_ref: str | None = None
+    group_kind: str = "linked"
+    group_description: str | None = None
+    materials: list[dict] | None = None
+
+
+class CaseCreateIn(BaseModel):
+    student_id: int
+    title: str | None = None
+    policy: str | None = None  # highest_valid / latest_valid
+    day: int = 0
+    deadline_day: int | None = None
+    items: list[CaseItemIn] = Field(min_length=1)
+
+
+class EvidenceIn(BaseModel):
+    kind: str = "gradebook"
+    title: str = ""
+    content: str = ""
+    fact_value: dict | None = None
+    day: int = 0
+
+
+class StudentResponseIn(BaseModel):
+    content: str
+    supplement: bool = True
+    dispute: bool = False
+    day: int = 0
+
+
+class ApproveItemIn(BaseModel):
+    proposed_value: dict
+    note: str | None = None
+    day: int = 0
+
+
+class RejectItemIn(BaseModel):
+    note: str
+    day: int = 0
+
+
+class PreviewIn(BaseModel):
+    scope: str = "approved"  # approved / all
+
+
+class SplitIn(BaseModel):
+    item_ids: list[int] = Field(min_length=1)
+    reason: str
+    day: int = 0
+    new_title: str | None = None
+
+
+class PartialReleaseIn(BaseModel):
+    decision: str  # split_release / keep_waiting
+    item_ids: list[int] | None = None
+    reason: str | None = None
+    day: int = 0
+
+
+class ReleaseIn(BaseModel):
+    day: int = 0
+
+
+class IssueDocIn(BaseModel):
+    policy: str | None = None
+    day: int = 0
+
+
+class IntakeIn(BaseModel):
+    doc_id: int | None = None
+    external_doc_no: str | None = None
+    student_id: int | None = None
+    student_name: str | None = None
+    policy: str | None = None
+    kind: str = "formal"
+    stage: bool = False
+    issued_day: int | None = None
+    pending_items: list[dict] | None = None
+    snapshot: dict | None = None
+    html: str | None = None
+    day: int = 0
+
+
+class RegisterIn(BaseModel):
+    inbox_item_id: int | None = None
+    doc_id: int | None = None
+    recipient: str
+    day: int = 0
+    note: str | None = None
+
+
+class AckIn(BaseModel):
+    day: int = 0
+    note: str | None = None
+
+
+class NotifyIn(BaseModel):
+    doc_id: int | None = None
+    inbox_item_id: int | None = None
+    recipient: str
+    day: int = 0

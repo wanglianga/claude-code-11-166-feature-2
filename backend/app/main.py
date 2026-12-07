@@ -10,15 +10,18 @@ from .routers import common as common_router
 from .routers import review as review_router
 from .routers import registrar as registrar_router
 from .routers import students as students_router
+from .routers import transcript as transcript_router
+from .routers import verify as verify_router
 from .seed import init_db
 
 app = FastAPI(
-    title="高校履修与毕业预审 API",
-    version="1.0.0",
+    title="高校履修、绩点与成绩单更正办理 API",
+    version="2.0.0",
     description=(
-        "候选路线（有条件认可 + 教务整份一次正式化）认可协议。"
-        "课程以稳定课号标识、整数半学分计；在修不计已得；"
-        "同一课程在整份正式分配内只能出现一次。"
+        "在候选路线毕业预审之上，增加课程尝试、双重修政策（最高有效/最近有效）、"
+        "整数 0-100 成绩与精确 GPA、成绩单更正案（证据→独立教务核准→成案发布）、"
+        "不可拆关联组原子处理、不可变 HTML 正式成绩单、本地收件登记与核验端。"
+        "正式生效办法采用成案发布（多课齐核后一次原子生效并签发完整单）。"
     ),
 )
 
@@ -36,6 +39,9 @@ app.include_router(common_router.router)
 app.include_router(students_router.router)
 app.include_router(review_router.router)
 app.include_router(registrar_router.router)
+app.include_router(transcript_router.router)
+app.include_router(verify_router.verify_router)
+app.include_router(verify_router.inbox_router)
 
 
 @app.on_event("startup")
@@ -45,4 +51,10 @@ def _startup() -> None:
 
 @app.get("/")
 def root():
-    return {"app": "degree-audit", "protocol": "candidate-route", "status": "ok"}
+    return {
+        "app": "degree-audit-transcript",
+        "audit_protocol": "candidate-route",
+        "transcript_release_protocol": "bundled_case",
+        "retake_policies": ["highest_valid", "latest_valid"],
+        "status": "ok",
+    }

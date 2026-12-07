@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TR-DEMO-0013 成绩与绩点正式成绩单</title>
+<style>
+  body { font-family: 'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif; color:#1f2733;
+         background:#eef1f6; margin:0; padding:28px; }
+  .sheet { max-width: 980px; margin:0 auto; background:#fff; border:1px solid #d3dae8;
+            border-radius:14px; padding:34px 40px; box-shadow:0 6px 24px rgba(24,35,58,.08); }
+  header.head { border-bottom:3px solid #18233a; padding-bottom:16px; margin-bottom:18px; }
+  h1 { font-size:24px; margin:0 0 6px; color:#18233a; }
+  .school { color:#2f5bd8; font-weight:700; letter-spacing:2px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 26px; font-size:13px; color:#475467; margin-top:10px; }
+  .meta b { color:#1f2733; }
+  .banner { border-radius:10px; padding:12px 16px; margin:14px 0 18px; font-size:14px; font-weight:600; }
+  .preview-banner { background:#fdeceb; color:#b42318; border:1px solid #f3c2bd; }
+  .stage-banner { background:#fdf3e2; color:#b45309; border:1px solid #f0d8b0; }
+  .block { margin:22px 0; }
+  h2 { font-size:16px; margin:0 0 10px; color:#18233a; border-left:4px solid #2f5bd8; padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:6px 0; }
+  th,td { border:1px solid #dde3ee; padding:7px 8px; text-align:left; vertical-align:top; }
+  th { background:#f6f8fd; color:#475467; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.score { font-weight:700; }
+  .muted { color:#667085; font-size:11.5px; }
+  .basis { font-size:11.5px; color:#475467; max-width:260px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; }
+  .tag.virtual { background:#fdeceb; color:#b42318; }
+  .totals { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 0; }
+  .stat { background:#f6f8fd; border:1px solid #dde3ee; border-radius:10px; padding:14px; text-align:center; }
+  .stat .v { font-size:24px; font-weight:800; color:#18233a; }
+  .stat .l { font-size:12px; color:#667085; margin-top:4px; }
+  .gpa-line { background:#eaf0fe; border:1px solid #c6d4f5; border-radius:10px; padding:12px 16px; font-size:14px; }
+  .pending { background:#fffaf0; border:1px solid #f0d8b0; border-radius:10px; padding:14px 18px; }
+  .pending-list { margin:6px 0; padding-left:20px; }
+  .pending-list li { margin:6px 0; font-size:13px; }
+  .replace { background:#f4f6fa; border:1px solid #dde3ee; border-radius:10px; padding:14px 18px; }
+  .verify { background:#f0f7f1; border:1px solid #b7e0c4; border-radius:10px; padding:14px 18px; }
+  .big-code { font-size:16px; letter-spacing:2px; }
+  .hash { word-break:break-all; font-size:11px; }
+  .scale { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+  .scale span { background:#eef1f6; border-radius:6px; padding:3px 9px; font-size:12px; }
+  footer { margin-top:26px; border-top:1px solid #dde3ee; padding-top:12px; color:#667085; font-size:12px;
+            display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .seal { color:#b42318; border:2px solid #b42318; border-radius:8px; padding:6px 14px; font-weight:700;
+           transform:rotate(-6deg); display:inline-block; }
+  @media print { body { background:#fff; padding:0; } .sheet { box-shadow:none; border:0; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="head">
+    <div class="school">虚构智能科学与技术大学 · 教务处（演示系统，非真实学籍文件）</div>
+    <h1>本科成绩与绩点正式成绩单</h1>
+    <div class="meta">
+      <span>姓名：<b>退课案例同学</b>（账号 tuike）</span>
+      <span>单号：<span class="mono">TR-DEMO-0013</span></span>
+      <span>采用政策：<b>最高有效成绩</b></span>
+      <span>生效日（演示日）：第 2 日</span>
+      <span>签发时点：2026-12-07 17:37:23 UTC</span>
+    </div>
+    <div class="meta"><span class="muted">政策规则：同一课号多次有效修读，取分数最高的有效尝试；同分取实际学期/尝试序较晚者。</span></div>
+  </header>
+
+  
+
+  <section class="block">
+    <h2>一、绩点换算与合计口径</h2>
+    <div class="scale">
+      <span>90–100 → 4.0</span><span>80–89 → 3.0</span><span>70–79 → 2.0</span>
+      <span>60–69 → 1.0</span><span>0–59 → 0</span>
+    </div>
+    <div class="totals">
+      <div class="stat"><div class="v">3.00</div><div class="l">GPA（两位小数·四舍五入）</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">计 GPA 学分（分母）</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">正式已获学分</div></div>
+      <div class="stat"><div class="v">9/3</div><div class="l">精确分子/分母</div></div>
+    </div>
+    <div class="gpa-line">GPA = (9) / (3) = 3/1 ≈ <strong>3.00</strong>（两位小数，非负四舍五入）</div>
+    <p class="muted">未通过的采用课次仍计入 GPA 分母（绩点 0）但不增加已获学分；批准退课不计分母；在修与未知不冒零分、不计分母。
+    本单不指定全量/累计等其他聚合算法，GPA 仅按上表“所采用课次”计算。</p>
+  </section>
+
+  <section class="block">
+    <h2>二、所采用课次与逐课计算（1 门）</h2>
+    <table><thead><tr><th>课程</th><th>学分</th><th>采用尝试（学期/序）</th><th>分数</th><th>绩点</th><th>学分×绩点</th><th>已获学分</th><th>采用依据</th></tr></thead><tbody><tr><td>OK101<br><span class='muted'>正常计绩课（3学分）</span></td><td class='num'>3</td><td>2025-1 · 第1序<br><span class='muted'>尝试 #10</span></td><td class='num score'>80</td><td class='num'>3</td><td class='num'>9</td><td>已获学分</td><td class='basis'>唯一有效 graded 尝试，按最高有效成绩采用 </td></tr></tbody></table>
+  </section>
+
+  <section class="block">
+    <h2>三、其余尝试与不计入记录（原件全部保留）</h2>
+    <table><thead><tr><th>课程</th><th>学分</th><th>尝试</th><th>分数</th><th>状态/生命周期</th><th>未采用或不计入原因</th></tr></thead><tbody><tr><td>WD101<br><span class='muted'>退课误计课（2学分）</span></td><td class='num'>2</td><td>2025-1 · 第1序<br><span class='muted'>尝试 #9</span></td><td class='num'>0</td><td>graded / superseded</td><td class='basis'>原尝试已被正式核准的更正替代，原件保留备查</td></tr><tr><td>WD101<br><span class='muted'>退课误计课（2学分）</span></td><td class='num'>2</td><td>2025-1 · 第1序<br><span class='muted'>尝试 #26</span></td><td class='num'>—</td><td>withdrawn / active</td><td class='basis'>经批准退课：不计入 GPA 分母，也不计已获学分</td></tr><tr><td>WZ102<br><span class='muted'>已批准退课课（1学分）</span></td><td class='num'>1</td><td>2024-2 · 第1序<br><span class='muted'>尝试 #11</span></td><td class='num'>—</td><td>withdrawn / active</td><td class='basis'>经批准退课：不计入 GPA 分母，也不计已获学分</td></tr></tbody></table>
+  </section>
+
+  <section class="block"><h2>更正办理案</h2><p>案号 <span class='mono'>CC-0002</span> 《tuike 更正案》；生效办法：<strong>成案发布（多课齐核后一次原子生效、一次签发）</strong>；本案发布日：第2日。</p></section>
+  <section class="block pending"><h2>未决事项（本单签发时仍未结）</h2><ul class='pending-list'><li><strong>CC-0002/C1 · WD101</strong> （withdrawal_fix，状态：approved）：WD101 已批准退课，0分为误录</li></ul><p class='muted'>本单GPA与学分仅反映已正式核准范围；未决事项不得被当作无异议结论，核验端可将本单登记为当前成绩，但不会据此自动发放最终学业资格。</p></section>
+  <section class="block replace"><h2>单据替代关系</h2><p>本单替代历史单据 <strong>TR-DEMO-0005</strong>（签发日 第0日，原GPA 1.80）。历史原件仍可只读核验，内容不被悄悄替换；外部无法收回的未知副本以本说明为准。</p></section>
+  <section class="block verify"><h2>核验</h2><p>核验码：<span class='mono big-code'>VT-CD01E8E7B8</span><br>核验入口：<span class='mono'>/api/verify/docs/VT-CD01E8E7B8</span> （或在核验端输入核验码/单号）。文档载荷哈希：<span class='mono hash'>071806ee723aebcaac98eda6b613098d46a56e15126120d3f29adecad18a1c80</span></p><p class='muted'>核验结果会同时给出单据生命周期（当前/待更正/已被替代）、未决事项与替代链；哈希不一致即非本系统签发原件。</p></section>
+
+  <footer>
+    <span>本单据由本地演示系统按真实办理流程生成；事实由课程负责人材料与独立教务核准，软件与学生均不能直接改写总 GPA。</span>
+    <span class="seal">教务处 · 成绩专用章（虚构）</span>
+  </footer>
+</div>
+</body>
+</html>
